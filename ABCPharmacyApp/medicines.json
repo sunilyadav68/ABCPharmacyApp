@@ -1,0 +1,38 @@
+[
+  {
+    "Id": 1,
+    "FullName": "Parcetamol",
+    "Notes": "Nothing1",
+    "ExpiryDate": "2026-09-04T00:00:00",
+    "Quantity": 4,
+    "Price": 40,
+    "Brand": "ABCi"
+  },
+  {
+    "Id": 2,
+    "FullName": "Atorvastatin",
+    "Notes": "Yes",
+    "ExpiryDate": "2026-08-28T00:00:00",
+    "Quantity": 50,
+    "Price": 30,
+    "Brand": "LMN"
+  },
+  {
+    "Id": 3,
+    "FullName": "Ibuprofen",
+    "Notes": "Check",
+    "ExpiryDate": "2026-10-31T00:00:00",
+    "Quantity": 80,
+    "Price": 50,
+    "Brand": "XYZ"
+  },
+  {
+    "Id": 4,
+    "FullName": "Amoxicillin",
+    "Notes": "ui",
+    "ExpiryDate": "2026-12-23T00:00:00",
+    "Quantity": 9,
+    "Price": 60,
+    "Brand": "MNO"
+  }
+]

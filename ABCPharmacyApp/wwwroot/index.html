@@ -1,0 +1,324 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABC Pharmacy - Medicine Tracker</title>
+
+    <!-- Self-contained modern CSS styling to ensure it works anywhere offline -->
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .bg-dark {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        .bg-primary {
+            background-color: #3b82f6;
+            color: #fff;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 15px;
+        }
+
+        .col-4 {
+            grid-column: span 4;
+        }
+
+        .col-3 {
+            grid-column: span 3;
+        }
+
+        .col-6 {
+            grid-column: span 6;
+        }
+
+        .col-12 {
+            grid-column: span 12;
+        }
+
+        @media (max-width: 768px) {
+            .col-4, .col-3, .col-6 {
+                grid-column: span 12;
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+            input:focus {
+                border-color: #3b82f6;
+            }
+
+        .btn {
+            background-color: #10b981;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+            .btn:hover {
+                background-color: #059669;
+            }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 25px auto;
+            display: block;
+            padding: 12px 15px;
+            font-size: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Table Layout Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        /* Assignment specific alert requirements styling */
+        .expiry-danger {
+            background-color: #fee2e2 !important;
+            color: #991b1b;
+        }
+        /* Soft Red */
+        .stock-warning {
+            background-color: #fef3c7 !important;
+            color: #92400e;
+        }
+        /* Soft Yellow */
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>ABC Pharmacy Medicine Tracker</h2>
+
+        <!-- Form Component -->
+        <div class="card">
+            <div class="card-header bg-dark">Add New Medicine</div>
+            <div class="card-body">
+                <form id="medicineForm" class="form-grid">
+                    <div class="col-4">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="col-4">
+                        <label>Brand</label>
+                        <input type="text" id="brand" required>
+                    </div>
+                    <div class="col-4">
+                        <label>Expiry Date</label>
+                        <input type="date" id="expiryDate" required>
+                    </div>
+                    <div class="col-3">
+                        <label>Quantity</label>
+                        <input type="number" id="quantity" required>
+                    </div>
+                    <div class="col-3">
+                        <label>Price ($)</label>
+                        <input type="number" step="0.01" id="price" required>
+                    </div>
+                    <div class="col-6">
+                        <label>Notes (Internal Use)</label>
+                        <input type="text" id="notes">
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn">Add Medicine</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Search Feature Component -->
+        <input type="text" id="searchBar" class="search-box" placeholder="🔍 Search medicine by name...">
+
+        <!-- Data Grid View Component -->
+        <div class="card">
+            <div class="card-header bg-primary">Available Medicine Inventory</div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Brand</th>
+                            <th>Expiry Date</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="medicineGridBody">
+                        <!-- Javascript generates inventory here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apiUri = '/api/medicines';
+        let allMedicines = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchMedicines();
+            document.getElementById('medicineForm').addEventListener('submit', addMedicine);
+            document.getElementById('searchBar').addEventListener('input', filterGrid);
+        });
+
+        async function fetchMedicines() {
+            try {
+                const response = await fetch(apiUri);
+                allMedicines = await response.json();
+                renderGrid(allMedicines);
+            } catch (error) {
+                console.error('Error fetching inventory:', error);
+            }
+        }
+
+        async function addMedicine(e) {
+            e.preventDefault();
+            const payload = {
+                fullName: document.getElementById('fullName').value,
+                brand: document.getElementById('brand').value,
+                expiryDate: document.getElementById('expiryDate').value,
+                quantity: parseInt(document.getElementById('quantity').value),
+                price: parseFloat(document.getElementById('price').value),
+                notes: document.getElementById('notes').value
+            };
+
+            try {
+                const response = await fetch(apiUri, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    document.getElementById('medicineForm').reset();
+                    fetchMedicines();
+                }
+            } catch (error) {
+                console.error('Error saving data:', error);
+            }
+        }
+
+        function renderGrid(medicines) {
+            const tbody = document.getElementById('medicineGridBody');
+            tbody.innerHTML = '';
+
+            const today = new Date();
+            const thirtyDaysFromNow = new Date();
+            thirtyDaysFromNow.setDate(today.getDate() + 30);
+
+            medicines.forEach(med => {
+                const tr = document.createElement('tr');
+                const expDate = new Date(med.expiryDate);
+
+                // Guideline 1: Red background for expiry date < 30 days
+                if (expDate < thirtyDaysFromNow) {
+                    tr.classList.add('expiry-danger');
+                }
+                // Guideline 2: Yellow background for stock quantity < 10
+                else if (med.quantity < 10) {
+                    tr.classList.add('stock-warning');
+                }
+
+                // Render attributes (omitting internal Notes field per instructions)
+                tr.innerHTML = `
+                        <td><strong>${med.fullName}</strong></td>
+                        <td>${med.brand}</td>
+                        <td>${expDate.toLocaleDateString()}</td>
+                        <td>${med.quantity}</td>
+                        <td>$${med.price.toFixed(2)}</td>
+                    `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterGrid() {
+            const query = document.getElementById('searchBar').value.toLowerCase();
+            const filtered = allMedicines.filter(med => med.fullName.toLowerCase().includes(query));
+            renderGrid(filtered);
+        }
+    </script>
+</body>
+</html>

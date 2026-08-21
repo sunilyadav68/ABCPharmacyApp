@@ -1,0 +1,6 @@
+@ABCPharmacyApp_HostAddress = http://localhost:5033
+
+GET {{ABCPharmacyApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
